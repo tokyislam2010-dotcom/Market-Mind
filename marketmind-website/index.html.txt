@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মার্কেট মাইন্ড | AI ডিজিটাল মার্কেটিং এজেন্সি</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'bengali': ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+                    },
+                    colors: {
+                        'bangladesh-green': '#006A4E',
+                        'bangladesh-red': '#F42A41',
+                        'deep-green': '#004d3a',
+                        'gold': '#FFD700',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #FFD700 0%, #F42A41 50%, #006A4E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 106, 78, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(244, 42, 65, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+        }
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #FFD700;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-bengali overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="showPage('home')">
+                    <div class="w-10 h-10 bg-gradient-to-br from-bangladesh-green to-bangladesh-red rounded-lg flex items-center justify-center mr-3">
+                        <span class="text-white font-bold text-xl">মা</span>
+                    </div>
+                    <span class="font-bold text-2xl tracking-wider">মার্কেট <span class="text-gold">মাইন্ড</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="showPage('home')" class="nav-link text-gray-300 hover:text-white transition">হোম</button>
+                    <button onclick="showPage('services')" class="nav-link text-gray-300 hover:text-white transition">সেবাসমূহ</button>
+                    <button onclick="showPage('about')" class="nav-link text-gray-300 hover:text-white transition">আমাদের সম্পর্কে</button>
+                    <button onclick="showPage('portfolio')" class="nav-link text-gray-300 hover:text-white transition">পোর্টফোলিও</button>
+                    <button onclick="showPage('contact')" class="bg-bangladesh-red hover:bg-red-600 px-6 py-2 rounded-full transition transform hover:scale-105">যোগাযোগ</button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-effect border-t border-white/10">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="showPage('home')" class="block w-full text-left px-3 py-2 text-gray-300 hover:text-white">হোম</button>
+                <button onclick="showPage('services')" class="block w-full text-left px-3 py-2 text-gray-300 hover:text-white">সেবাসমূহ</button>
+                <button onclick="showPage('about')" class="block w-full text-left px-3 py-2 text-gray-300 hover:text-white">আমাদের সম্পর্কে</button>
+                <button onclick="showPage('portfolio')" class="block w-full text-left px-3 py-2 text-gray-300 hover:text-white">পোর্টফোলিও</button>
+                <button onclick="showPage('contact')" class="block w-full text-left px-3 py-2 text-bangladesh-red font-semibold">যোগাযোগ করুন</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center justify-center hero-pattern pt-20 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-gray-900/50 to-gray-900"></div>
+            
+            <!-- Floating Elements -->
+            <div class="absolute top-1/4 left-10 w-20 h-20 bg-bangladesh-green/20 rounded-full blur-xl animate-float"></div>
+            <div class="absolute bottom-1/4 right-10 w-32 h-32 bg-bangladesh-red/20 rounded-full blur-xl animate-float" style="animation-delay: 2s;"></div>
+            
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-block mb-4 px-4 py-1 rounded-full border border-gold/30 bg-gold/10 text-gold text-sm font-semibold tracking-wide animate-slide-up">
+                    🇧🇩 বাংলাদেশের প্রথম AI-চালিত মার্কেটিং এজেন্সি
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight animate-slide-up" style="animation-delay: 0.1s;">
+                    আপনার ব্যবসাকে <br>
+                    <span class="gradient-text">ভবিষ্যতের সাথে</span> <br>
+                    যুক্ত করুন
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto animate-slide-up" style="animation-delay: 0.2s;">
+                    কৃত্রিম বুদ্ধিমত্তা ও ডেটা বিশ্লেষণের শক্তিতে আপনার ব্র্যান্ডকে নিয়ে যান সাফল্যের শীর্ষে
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up" style="animation-delay: 0.3s;">
+                    <button onclick="showPage('services')" class="bg-bangladesh-green hover:bg-deep-green text-white px-8 py-4 rounded-full text-lg font-semibold transition transform hover:scale-105 shadow-lg shadow-green-500/30">
+                        সেবাসমূহ দেখুন
+                    </button>
+                    <button onclick="showPage('portfolio')" class="border-2 border-white/20 hover:border-gold hover:text-gold text-white px-8 py-4 rounded-full text-lg font-semibold transition">
+                        কাজ দেখুন
+                    </button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 animate-slide-up" style="animation-delay: 0.4s;">
+                    <div class="glass-effect p-6 rounded-2xl">
+                        <div class="text-3xl font-bold text-gold">৫০+</div>
+                        <div class="text-gray-400 text-sm mt-1">সন্তুষ্ট ক্লায়েন্ট</div>
+                    </div>
+                    <div class="glass-effect p-6 rounded-2xl">
+                        <div class="text-3xl font-bold text-bangladesh-red">১০০+</div>
+                        <div class="text-gray-400 text-sm mt-1">সফল ক্যাম্পেইন</div>
+                    </div>
+                    <div class="glass-effect p-6 rounded-2xl">
+                        <div class="text-3xl font-bold text-bangladesh-green">৯৮%</div>
+                        <div class="text-gray-400 text-sm mt-1">সাফল্যের হার</div>
+                    </div>
+                    <div class="glass-effect p-6 rounded-2xl">
+                        <div class="text-3xl font-bold text-white">২৪/৭</div>
+                        <div class="text-gray-400 text-sm mt-1">সাপোর্ট</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Services Preview -->
+        <section class="py-20 bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">আমাদের <span class="text-bangladesh-green">বিশেষ সেবাসমূহ</span></h2>
+                    <p class="text-gray-400 text-lg">আধুনিক প্রযুক্তি ও ক্রিয়েটিভ সল্যুশনে আমরা সেরা</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass-effect p-8 rounded-2xl hover:border-bangladesh-green/50 transition cursor-pointer group" onclick="showPage('services')">
+                        <div class="w-14 h-14 bg-bangladesh-green/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                            <svg class="w-8 h-8 text-bangladesh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">সোশ্যাল মিডিয়া মার্কেটিং</h3>
+                        <p class="text-gray-400">AI-চালিত কন্টেন্ট স্ট্র্যাটেজি ও অটোমেশনে সোশ্যাল মিডিয়া ডোমিনেশন</p>
+                    </div>
+                    
+                    <div class="glass-effect p-8 rounded-2xl hover:border-bangladesh-red/50 transition cursor-pointer group" onclick="showPage('services')">
+                        <div class="w-14 h-14 bg-bangladesh-red/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                            <svg class="w-8 h-8 text-bangladesh-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">SEO অপ্টিমাইজেশন</h3>
+                        <p class="text-gray-400">মেশিন লার্নিং বেসড কিওয়ার্ড রিসার্চ ও র‍্যাঙ্কিং অপ্টিমাইজেশন</p>
+                    </div>
+                    
+                    <div class="glass-effect p-8 rounded-2xl hover:border-gold/50 transition cursor-pointer group" onclick="showPage('services')">
+                        <div class="w-14 h-14 bg-gold/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                            <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">AI কন্টেন্ট ক্রিয়েশন</h3>
+                        <p class="text-gray-400">জেনারেটিভ AI দিয়ে বাংলা ও ইংরেজি কন্টেন্ট, ভিডিও ও গ্রাফিক্স</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page pt-20">
+        <section class="py-20 hero-pattern">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold mb-6">আমাদের <span class="gradient-text">সেবাসমূহ</span></h1>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">বাংলাদেশের বাজারকে বিবেচনায় নিয়ে তৈরি করা স্পেশালাইজড মার্কেটিং সল্যুশন</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="service-card glass-effect p-8 rounded-2xl border border-white/5 transition duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">📱</div>
+                        <h3 class="text-2xl font-bold mb-4">ডিজিটাল মার্কেটিং স্ট্র্যাটেজি</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> ব্র্যান্ড পজিশনিং ও মার্কেট রিসার্চ</li>
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> কম্পিটিটর অ্যানালাইসিস</li>
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> গ্রোথ হ্যাকিং টেকনিক</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="service-card glass-effect p-8 rounded-2xl border border-white/5 transition duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-red-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">📢</div>
+                        <h3 class="text-2xl font-bold mb-4">সোশ্যাল মিডিয়া ম্যানেজমেন্ট</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> ফেসবুক, ইনস্টাগ্রাম, লিংকডইন ম্যানেজমেন্ট</li>
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> AI-জেনারেটেড কন্টেন্ট ক্যালেন্ডার</li>
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> কমিউনিটি ম্যানেজমেন্ট</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="service-card glass-effect p-8 rounded-2xl border border-white/5 transition duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">🎯</div>
+                        <h3 class="text-2xl font-bold mb-4">পেইড অ্যাডভার্টাইজিং</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> ফেসবুক ও গুগল অ্যাডস</li>
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> ROI অপ্টিমাইজেশন</li>
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> রিমার্কেটিং ক্যাম্পেইন</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="service-card glass-effect p-8 rounded-2xl border border-white/5 transition duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">✍️</div>
+                        <h3 class="text-2xl font-bold mb-4">কন্টেন্ট মার্কেটিং</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> বাংলা SEO ব্লগ রাইটিং</li>
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> ভিডিও স্ক্রিপ্টিং</li>
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> ইনফোগ্রাফিক্স ডিজাইন</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="service-card glass-effect p-8 rounded-2xl border border-white/5 transition duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">🤖</div>
+                        <h3 class="text-2xl font-bold mb-4">AI অটোমেশন</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> চ্যাটবট ডেভেলপমেন্ট</li>
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> ইমেইল মার্কেটিং অটোমেশন</li>
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> কাস্টমার সার্ভিস AI</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="service-card glass-effect p-8 rounded-2xl border border-white/5 transition duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">📊</div>
+                        <h3 class="text-2xl font-bold mb-4">অ্যানালিটিক্স ও রিপোর্টিং</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> রিয়েল-টাইম ড্যাশবোর্ড</li>
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> কাস্টম রিপোর্ট জেনারেশন</li>
+                            <li class="flex items-start"><span class="text-bangladesh-green mr-2">✓</span> ডেটা-ড্রিভেন ইনসাইট</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page pt-20">
+        <section class="py-20 hero-pattern">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h1 class="text-5xl font-bold mb-6">আমরা <span class="text-bangladesh-green">মার্কেট মাইন্ড</span></h1>
+                        <p class="text-xl text-gray-300 mb-6 leading-relaxed">
+                            ঢাকা, বাংলাদেশে অবস্থিত আমাদের এজেন্সি কৃত্রিম বুদ্ধিমত্তা ও মানবিক ক্রিয়েটিভিটির সমন্বয়ে নতুন যুগের ডিজিটাল মার্কেটিং সেবা দিচ্ছে।
+                        </p>
+                        <p class="text-gray-400 mb-8 leading-relaxed">
+                            আমরা বিশ্বাস করি, বাংলাদেশের ব্যবসাগুলো আন্তর্জাতিক মানের মার্কেটিং ডিজার্ভ করে। তাই আমরা সর্বাধুনিক AI টুলস ও লোকাল মার্কেট বোঝাপড়া নিয়ে কাজ করি।
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-bangladesh-green/20 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-bangladesh-green text-2xl">🎯</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">লক্ষ্য-ভিত্তিক অ্যাপ্রোচ</h4>
+                                    <p class="text-sm text-gray-400">প্রতিটি ক্যাম্পেইন ব্যবসার লক্ষ্য অর্জনে ফোকাসড</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-bangladesh-red/20 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-bangladesh-red text-2xl">⚡</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">দ্রুত বাস্তবায়ন</h4>
+                                    <p class="text-sm text-gray-400">স্বল্পতম সময়ে সর্বোচ্চ কোয়ালিটি ডেলিভারি</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-bangladesh-green to-bangladesh-red rounded-3xl transform rotate-3 opacity-20"></div>
+                        <div class="relative glass-effect p-8 rounded-3xl border border-white/10">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="text-center p-6 bg-gray-800/50 rounded-2xl">
+                                    <div class="text-4xl font-bold text-gold mb-2">২০২২</div>
+                                    <div class="text-gray-400">প্রতিষ্ঠিত</div>
+                                </div>
+                                <div class="text-center p-6 bg-gray-800/50 rounded-2xl">
+                                    <div class="text-4xl font-bold text-bangladesh-green mb-2">১৫+</div>
+                                    <div class="text-gray-400">টিম মেম্বার</div>
+                                </div>
+                                <div class="text-center p-6 bg-gray-800/50 rounded-2xl">
+                                    <div class="text-4xl font-bold text-bangladesh-red mb-2">৫০+</div>
+                                    <div class="text-gray-400">প্রজেক্ট</div>
+                                </div>
+                                <div class="text-center p-6 bg-gray-800/50 rounded-2xl">
+                                    <div class="text-4xl font-bold text-white mb-2">১০০%</div>
+                                    <div class="text-gray-400">কমিটমেন্ট</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Section -->
+                <div class="mt-24">
+                    <h2 class="text-4xl font-bold text-center mb-16">আমাদের <span class="text-gold">টিম</span></h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="glass-effect p-6 rounded-2xl text-center border border-white/5 hover:border-gold/30 transition">
+                            <div class="w-24 h-24 bg-gradient-to-br from-gray-600 to-gray-800 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">👨‍💼</div>
+                            <h3 class="text-xl font-bold mb-1">আহমেদ হাসান</h3>
+                            <p class="text-bangladesh-green mb-3">সিইও ও প্রতিষ্ঠাতা</p>
+                            <p class="text-gray-400 text-sm">১০+ বছরের মার্কেটিং অভিজ্ঞতা</p>
+                        </div>
+                        <div class="glass-effect p-6 rounded-2xl text-center border border-white/5 hover:border-gold/30 transition">
+                            <div class="w-24 h-24 bg-gradient-to-br from-gray-600 to-gray-800 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">👩‍💻</div>
+                            <h3 class="text-xl font-bold mb-1">ফাতেমা খাতুন</h3>
+                            <p class="text-bangladesh-green mb-3">হেড অফ ক্রিয়েটিভ</p>
+                            <p class="text-gray-400 text-sm">AI কন্টেন্ট স্পেশালিস্ট</p>
+                        </div>
+                        <div class="glass-effect p-6 rounded-2xl text-center border border-white/5 hover:border-gold/30 transition">
+                            <div class="w-24 h-24 bg-gradient-to-br from-gray-600 to-gray-800 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">👨‍🎨</div>
+                            <h3 class="text-xl font-bold mb-1">রাহুল দাস</h3>
+                            <p class="text-bangladesh-green mb-3">টেক লিড</p>
+                            <p class="text-gray-400 text-sm">অটোমেশন ও AI এক্সপার্ট</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PORTFOLIO PAGE -->
+    <div id="portfolio" class="page pt-20">
+        <section class="py-20 hero-pattern">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold mb-6">আমাদের <span class="gradient-text">কাজ</span></h1>
+                    <p class="text-xl text-gray-300">বাংলাদেশের শীর্ষ ব্র্যান্ডগুলোর সাথে আমাদের যাত্রা</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project 1 -->
+                    <div class="group relative overflow-hidden rounded-2xl cursor-pointer">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 z-10"></div>
+                        <div class="h-80 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center text-6xl">🏥</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition duration-300 z-20">
+                            <h3 class="text-2xl font-bold mb-2">পপুলার ডায়াগনস্টিক</h3>
+                            <p class="text-gray-300 mb-3">সোশ্যাল মিডিয়া ক্যাম্পেইন - ৩০০% এনগেজমেন্ট বৃদ্ধি</p>
+                            <span class="text-bangladesh-green font-semibold">স্বাস্থ্যসেবা</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="group relative overflow-hidden rounded-2xl cursor-pointer">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 z-10"></div>
+                        <div class="h-80 bg-gradient-to-br from-green-600 to-green-800 flex items-center justify-center text-6xl">🌾</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition duration-300 z-20">
+                            <h3 class="text-2xl font-bold mb-2">বাংলাদেশ এগ্রো</h3>
+                            <p class="text-gray-300 mb-3">ডিজিটাল ট্রান্সফরমেশন - B2B লিড জেনারেশন</p>
+                            <span class="text-bangladesh-green font-semibold">কৃষি</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="group relative overflow-hidden rounded-2xl cursor-pointer">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 z-10"></div>
+                        <div class="h-80 bg-gradient-to-br from-purple-600 to-purple-800 flex items-center justify-center text-6xl">🛍️</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition duration-300 z-20">
+                            <h3 class="text-2xl font-bold mb-2">ঢাকা ফ্যাশন হাব</h3>
+                            <p class="text-gray-300 mb-3">ই-কমার্স মার্কেটিং - ৫০০% রোই বৃদ্ধি</p>
+                            <span class="text-bangladesh-green font-semibold">ফ্যাশন</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="group relative overflow-hidden rounded-2xl cursor-pointer">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 z-10"></div>
+                        <div class="h-80 bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center text-6xl">🍔</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition duration-300 z-20">
+                            <h3 class="text-2xl font-bold mb-2">খাবার বাংলা</h3>
+                            <p class="text-gray-300 mb-3">লোকাল SEO - গুগল ম্যাপ র‌্যাঙ্কিং #১</p>
+                            <span class="text-bangladesh-green font-semibold">রেস্তোরাঁ</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="group relative overflow-hidden rounded-2xl cursor-pointer">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 z-10"></div>
+                        <div class="h-80 bg-gradient-to-br from-yellow-600 to-yellow-800 flex items-center justify-center text-6xl">🏦</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition duration-300 z-20">
+                            <h3 class="text-2xl font-bold mb-2">এশিয়া ফাইন্যান্স</h3>
+                            <p class="text-gray-300 mb-3">কন্টেন্ট মার্কেটিং - ব্র্যান্ড অথরিটি বিল্ডিং</p>
+                            <span class="text-bangladesh-green font-semibold">ফিন্যান্স</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="group relative overflow-hidden rounded-2xl cursor-pointer">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 z-10"></div>
+                        <div class="h-80 bg-gradient-to-br from-indigo-600 to-indigo-800 flex items-center justify-center text-6xl">🎓</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition duration-300 z-20">
+                            <h3 class="text-2xl font-bold mb-2">স্কলার্স হোম</h3>
+                            <p class="text-gray-300 mb-3">পেইড অ্যাডস - ১০০০+ লিড প্রতি মাসে</p>
+                            <span class="text-bangladesh-green font-semibold">শিক্ষা</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 text-center">
+                    <button onclick="showPage('contact')" class="bg-bangladesh-green hover:bg-deep-green text-white px-8 py-4 rounded-full text-lg font-semibold transition transform hover:scale-105">
+                        আপনার প্রজেক্ট শুরু করুন
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page pt-20">
+        <section class="py-20 hero-pattern min-h-screen">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-16">
+                    <div>
+                        <h1 class="text-5xl font-bold mb-6">যোগাযোগ <span class="text-bangladesh-red">করুন</span></h1>
+                        <p class="text-xl text-gray-300 mb-8">
+                            আপনার ব্যবসার জন্য সেরা মার্কেটিং সল্যুশন পেতে আজই আমাদের সাথে কথা বলুন।
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-bangladesh-green/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-bangladesh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg mb-1">ঠিকানা</h3>
+                                    <p class="text-gray-400">হাউস ১২, রোড ৫, গুলশান-১, ঢাকা ১২১২, বাংলাদেশ</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-bangladesh-red/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-bangladesh-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg mb-1">ইমেইল</h3>
+                                    <p class="text-gray-400">hello@marketmind.bd</p>
+                                    <p class="text-gray-400">support@marketmind.bd</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-gold/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg mb-1">ফোন</h3>
+                                    <p class="text-gray-400">+৮৮০ ১৭১২-৩৪৫৬৭৮</p>
+                                    <p class="text-gray-400">+৮৮০ ১৮১২-৯৮৭৬৫৪</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="mt-10">
+                            <h3 class="font-bold text-lg mb-4">সোশ্যাল মিডিয়ায় ফলো করুন</h3>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center hover:scale-110 transition">FB</a>
+                                <a href="#" class="w-12 h-12 bg-pink-600 rounded-full flex items-center justify-center hover:scale-110 transition">IG</a>
+                                <a href="#" class="w-12 h-12 bg-blue-700 rounded-full flex items-center justify-center hover:scale-110 transition">LI</a>
+                                <a href="#" class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center hover:scale-110 transition">YT</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="glass-effect p-8 rounded-3xl border border-white/10">
+                        <form onsubmit="handleSubmit(event)" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">আপনার নাম</label>
+                                <input type="text" required class="w-full px-4 py-3 bg-gray-800/50 border border-white/10 rounded-xl focus:border-bangladesh-green focus:outline-none transition" placeholder="আপনার পুরো নাম">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">ইমেইল ঠিকানা</label>
+                                <input type="email" required class="w-full px-4 py-3 bg-gray-800/50 border border-white/10 rounded-xl focus:border-bangladesh-green focus:outline-none transition" placeholder="example@email.com">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">কোম্পানির নাম</label>
+                                <input type="text" class="w-full px-4 py-3 bg-gray-800/50 border border-white/10 rounded-xl focus:border-bangladesh-green focus:outline-none transition" placeholder="আপনার কোম্পানি (ঐচ্ছিক)">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">সেবার ধরন</label>
+                                <select class="w-full px-4 py-3 bg-gray-800/50 border border-white/10 rounded-xl focus:border-bangladesh-green focus:outline-none transition">
+                                    <option>ডিজিটাল মার্কেটিং স্ট্র্যাটেজি</option>
+                                    <option>সোশ্যাল মিডিয়া ম্যানেজমেন্ট</option>
+                                    <option>SEO অপ্টিমাইজেশন</option>
+                                    <option>পেইড অ্যাডভার্টাইজিং</option>
+                                    <option>AI অটোমেশন</option>
+                                    <option>অন্যান্য</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">বার্তা</label>
+                                <textarea rows="4" required class="w-full px-4 py-3 bg-gray-800/50 border border-white/10 rounded-xl focus:border-bangladesh-green focus:outline-none transition" placeholder="আপনার প্রয়োজনীয়তা বলুন..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-bangladesh-green to-bangladesh-red text-white font-bold py-4 rounded-xl hover:opacity-90 transition transform hover:scale-[1.02]">
+                                বার্তা পাঠান
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-bangladesh-green to-bangladesh-red rounded-lg flex items-center justify-center mr-2">
+                            <span class="text-white font-bold">মা</span>
+                        </div>
+                        <span class="font-bold text-xl">মার্কেট মাইন্ড</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        বাংলাদেশের সেরা AI-চালিত ডিজিটাল মার্কেটিং এজেন্সি। আমরা আপনার ব্যবসার ডিজিটাল ট্রান্সফরমেশনের পartner।
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">দ্রুত লিংক</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><button onclick="showPage('home')" class="hover:text-white transition">হোম</button></li>
+                        <li><button onclick="showPage('services')" class="hover:text-white transition">সেবাসমূহ</button></li>
+                        <li><button onclick="showPage('about')" class="hover:text-white transition">আমাদের সম্পর্কে</button></li>
+                        <li><button onclick="showPage('portfolio')" class="hover:text-white transition">পোর্টফোলিও</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">সেবাসমূহ</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><button onclick="showPage('services')" class="hover:text-white transition">সোশ্যাল মিডিয়া</button></li>
+                        <li><button onclick="showPage('services')" class="hover:text-white transition">SEO অপ্টিমাইজেশন</button></li>
+                        <li><button onclick="showPage('services')" class="hover:text-white transition">AI কন্টেন্ট</button></li>
+                        <li><button onclick="showPage('services')" class="hover:text-white transition">পেইড অ্যাডস</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">যোগাযোগ</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>📍 গুলশান, ঢাকা</li>
+                        <li>📞 +৮৮০ ১৭১২-৩৪৫৬৭৮</li>
+                        <li>✉️ hello@marketmind.bd</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© ২০২৪ মার্কেট মাইন্ড। সর্বস্বত্ব সংরক্ষিত।</p>
+                <div class="flex space-x-6 mt-4 md:mt-0 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition">প্রাইভেসি পলিসি</a>
+                    <a href="#" class="hover:text-white transition">টার্মস অফ সার্ভিস</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageName) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Form Submission Handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('ধন্যবাদ! আপনার বার্তা পাঠানো হয়েছে। আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।');
+            e.target.reset();
+        }
+
+        // Smooth scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.service-card, .glass-effect');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
